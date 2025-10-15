@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Submission</title>
+    <link rel="stylesheet" href="/Assignments/musicsubmissionform.css">
+</head>
+<body>
+    
+     <ul class="nav">
+        <li><a href="/Assignments/index.html">VideoPLayer</a></li>
+        <li><a href="/Assignments/audio assg.html">Audioplayer</a></li>
+        <li><a href="/Assignments/Music submission form.html">Submit a Song</a></li>
+    </ul>
+<br>
+<h1>Submit Your Music here</h1>
+<h2>Fill the form below</h2>
+
+    <div class="form-container">
+        <form action="" >
+             <div class="row">    
+        <div>
+            <label for="firstname">FirstName</label>
+            <input type="text" id="firstname">
+        </div>
+        <div>
+            <label for="Lastname">LastName</label>
+            <input type="text" id="Lastname">
+        </div>
+        <div>
+            <label for="Artistname">Artistname</label>
+            <input type="text" id="Artistname">
+        </div>
+        <div>
+            <label for="SongName">SongName</label>
+            <input type="text" id="SongName">
+        </div>
+        <div>
+            <label for=""></label>
+        </div>
+        <div class="in"><input type="file" id="audioinput"></div>  
+
+        <div>
+        <button type="submit" id="sbtm" onclick="show()">SubmitForm</button>
+        </div>
+    </form>
+
+    </div>
+
+<script>
+    function show(){
+        return alert("Are you sure you want to submit") ,alert("Request has been submitted, Admin will approve of the song and give you feedback soon")
+    };
+     
+    function clock(c){
+        console.log("time")
+        setInterval(() => {
+        
+            console.log("Time")
+        }, 1000);
+    }
+
+    setTimeout(() => {
+        clock("time")
+    }, 1000);
+</script>
+</body>
+</html>

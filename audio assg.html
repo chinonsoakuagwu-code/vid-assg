@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="/Assignments/audioassg.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+     <ul class="nav">
+        <li><a href="/Assignments/index.html">VideoPLayer</a></li>
+        <li><a href="/Assignments/audio assg.html">Audioplayer</a></li>
+        <li><a href="/Assignments/Music submission form.html">Submit a Song</a></li>
+    </ul>
+    <div class="main-layout"> 
+        
+<div class="audio-main-wrapper">
+        <div class="audio-layout">
+            
+            <div class="audio-player-column">
+                <div class="audio-player-container">
+                    <h2>Music Player</h2>
+                    
+                    <div class="audio-control-bar">
+                        <audio id="myAudio" src="/audioimage files/24K Magic.mp3"></audio>
+
+                        <button id="audioPlayPauseButton" class="audio-button">
+                            <i class="fas fa-play"></i>
+                        </button>
+
+                        <span id="audioTrackTitle" class="track-title">Loading track...</span>
+                    
+                        <div class="audio-progress-group">
+                            <span id="audioCurrentTime">0:00</span>
+                            <div class="audio-progress-container">
+                                <div class="audio-progress-bar" id="audioProgressBar"></div>
+                            </div>
+                            <span id="audioDuration">0:00</span>
+                        </div>
+
+                        <button id="audioMuteButton" class="audio-button">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <input type="range" id="audioVolumeSlider" min="0" max="1" step="0.1" value="1" class="audio-volume-slider">
+                     <!--<button id="nextbtn">Next</button>-->
+                        
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="audio-playlist-column">
+                <h2>About Song</h2>
+                <div class="playlist-line" id="audioPlaylist">
+                    <div class="liab">
+                    <ul>
+                        <li>Song Name: 24k Magic</li>
+                        <li>Artistname: Bruno Mars</li>
+                        <li>Album: 24k Magic</li>
+                        <li>Year: 2016</li>
+                    </ul>    
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="/Assignments/audioassg.js"></script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+/* Custom Video Player CSS - Image Match Styles */
+
+/* 1. Global Setup and Main Layout */
+:root {
+    --color-dark-bg: #1e1e1e;       /* Main dark background */
+    --color-surface-dark: #2a2a2a;  /* Darker surface for elements */
+    --color-gold: #ffd700;         /* Primary gold accent */
+    --color-gold-light: #fff8dc;    /* Lighter gold for highlights */
+    --color-text-white: #ffffff;
+    --color-text-light-grey: #cccccc;
+    --color-shadow-dark: rgba(0, 0, 0, 0.6);
+    --color-shadow-gold: rgba(255, 215, 0, 0.4);
+}
+
+H{
+    text-align: center;
+    top: 20px;
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+}
+/*navigation Bar*/
+.nav{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(255, 215, 0, 0.4);
+    display: flex;
+    border-radius: 10px;
+    position: fixed;
+    top: 0;
+    width: 500px;
+    justify-content: center;
+    align-items: center;
+    }
+
+.nav li a{
+    text-decoration: none;
+    color: white;
+    padding: 12px;
+    display: block;
+}
+
+.nav li a:hover{
+    background-color: rgba(11, 2, 20, 0.822);
+}
+
+@media screen and (max-width: 540px){
+    .nav{
+        flex-direction: column;
+        text-align: center;
+        font-size: 17px;
+        top: 0;
+        border-radius: 10px;
+    }
+}
+
+    
+
+
+
+body {
+    background-color: var(--color-dark-bg);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    padding: 30px 20px;
+    margin: 0;
+    color: var(--color-text-white);
+}
+
+.main-layout {
+    display: flex;
+    width: 95%; 
+    max-width: 1400px;
+    gap: 30px;
+    padding: 60px;
+}
+
+/* 2. Video Player Column (Left) */
+.video-player-column {
+    flex: 3;
+    min-width: 600px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px var(--color-shadow-dark);
+    background-color: #000; 
+}
+
+.video-container {
+    position: relative; 
+    width: 100%;
+    padding-bottom: 56.25%; 
+    height: 0;
+    background-color: #000; /* Fallback for empty video */
+}
+
+#myVideo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* Ensure video fills the container */
+}
+
+/* 3. Central Play Overlay */
+.play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3); /* Semi-transparent overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10; /* Above the video, below controls */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.play-overlay:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.center-play-button {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%; /* Circle shape */
+    background: linear-gradient(145deg, #444, #222); /* Dark gradient for the button */
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 
+        0 0 0 5px var(--color-gold), /* Inner gold ring */
+        0 0 0 10px rgba(255, 215, 0, 0.3), /* Outer gold glow */
+        0 10px 20px rgba(0, 0, 0, 0.5); /* Soft button shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.center-play-button:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 0 5px var(--color-gold-light),
+        0 0 0 12px rgba(255, 215, 0, 0.5),
+        0 12px 25px rgba(0, 0, 0, 0.6);
+}
+
+.center-play-button i {
+    font-size: 3rem; /* Large play icon */
+    color: var(--color-gold); /* Gold icon color */
+    transform: translateX(5%); /* Optical alignment for triangle */
+}
+
+/* 4. Controls Wrapper Styling (Bottom Bar) */
+.controls-wrapper {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px; /* Fixed height for control bar */
+    background: rgba(0, 0, 0, 0.8); /* Stronger dark transparency */
+    display: flex;
+    align-items: center;
+    padding: 0 15px; /* Adjust padding */
+    color: var(--color-text-light-grey);
+    z-index: 15; /* Above overlay */
+    border-bottom-left-radius: 12px; /* Match container radius */
+    border-bottom-right-radius: 12px;
+}
+
+/* 5. Progress Bar */
+.progress-bar-container {
+    position: absolute;
+    top: -5px; 
+    left: 0;
+    width: 100%;
+    height: 5px; /* Thin progress bar */
+    background-color: rgba(255, 255, 255, 0.2); /* Light grey track */
+    cursor: pointer;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%; 
+    background-color: var(--color-gold); /* Gold fill */
+    transition: width 0.1s linear; /* Smooth progress update */
+    border-top-right-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+
+/* 6. Control Buttons (Mute) */
+#muteButton { 
+    background: none;
+    color: var(--color-text-light-grey);
+    border: none;
+    padding: 8px;
+    margin-right: 10px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    border-radius: 4px;
+    transition: color 0.2s, background-color 0.2s;
+    line-height: 1; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#muteButton:hover {
+    color: var(--color-gold);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#muteButton .icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 7. Volume Slider & Display */
+#volumeSlider {
+    -webkit-appearance: none;
+    appearance: none; 
+    width: 120px; 
+    height: 4px;
+    background: #555; /* Darker track */
+    border-radius: 2px;
+    cursor: pointer;
+    margin: 0 10px; /* Reduced margin */
+    flex-shrink: 0; 
+}
+
+#volumeSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-gold); /* Gold thumb */
+    cursor: grab;
+    box-shadow: 0 0 5px var(--color-gold); /* Gold glow */
+    transition: 0.2s;
+}
+
+#volumeSlider::-webkit-slider-thumb:hover {
+    background: var(--color-gold-light);
+}
+
+#volumeLevel {
+    font-size: 0.9rem;
+    width: 40px; 
+    text-align: right; /* Aligned right */
+    color: var(--color-text-light-grey);
+    flex-shrink: 0; 
+    margin-left: auto; /* Pushes volume level to the right */
+    padding-right: 10px;
+}
+
+/* Hidden Play/Pause button from old setup */
+#playPauseButton {
+    display: none !important;
+}
+
+
+/* 8. Playlist Column (Right) */
+.playlist-column {
+    flex: 1; 
+    background-color: var(--color-surface-dark); 
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--color-shadow-dark);
+    color: var(--color-text-white);
+}
+
+.playlist-column h2 {
+    color: var(--color-gold); /* Gold heading */
+    border-bottom: 2px solid #444; /* Darker border */
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.playlist-line {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; 
+    overflow-y: auto; 
+    max-height: 80vh; 
+    padding-right: 5px; 
+}
+
+.video-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-surface-dark);
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 10px; /* Slightly more padding */
+    transition: background-color 0.2s, transform 0.1s, border-color 0.2s;
+    border: 2px solid transparent;
+}
+
+.video-item:hover {
+    background-color: #3a3a3a;
+    transform: translateY(-2px); /* More pronounced lift */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.video-item.active {
+    border-color: var(--color-gold); /* Gold border for active item */
+    background-color: #3a3a3a;
+    box-shadow: 0 0 8px var(--color-shadow-gold); /* Gold glow for active */
+}
+
+.video-item img {
+    width: 90px;
+    height: 50px;
+    min-width: 90px;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 6px; /* Slightly more rounded corners */
+}
+
+.video-item-title {
+    color: var(--color-text-white);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* 9. Scrollbar Styling (Webkit/Chrome/Safari) */
+.playlist-line::-webkit-scrollbar {
+    width: 8px;
+}
+
+.playlist-line::-webkit-scrollbar-track {
+    background: #3a3a3a; /* Darker track */
+    border-radius: 4px;
+}
+
+.playlist-line::-webkit-scrollbar-thumb {
+    background: #666; /* Medium grey thumb */
+    border-radius: 4px;
+}
+
+.playlist-line::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+/* 10. Responsiveness */
+@media (max-width: 1000px) {
+    .main-layout {
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .video-player-column {
+        min-width: initial;
+        flex: initial;
+    }
+
+    .playlist-column {
+        flex: initial;
+        width: 100%;
+        max-height: 40vh; 
+    }
+}
+

@@ -1,0 +1,359 @@
+/* Audio Player Styles - Dedicated Site (Beautiful Edition) */
+
+/* --- 1. Variables and Global Setup --- */
+:root {
+    --color-dark-bg: #0c0c0c; /* Slightly darker background */
+    --color-surface-dark: #1f1f1f; /* Darker surface for contrast */
+    --color-card-dark: #2a2a2a; /* Card/item background */
+    --color-gold: #ffd700;
+    --color-gold-light: #fff3b2; /* Lighter gold for hover/active */
+    --color-text-white: #e0e0e0; /* Off-white for readability */
+    --color-text-light-grey: #a0a0a0;
+    --color-shadow-dark: rgba(0, 0, 0, 0.4); /* Softer shadow */
+    --color-shadow-gold: rgba(255, 215, 0, 0.2);
+}
+
+/*navigation Bar*/
+.nav{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(255, 215, 0, 0.4);
+    display: flex;
+    border-radius: 10px;
+    position: fixed;
+    top: 0;
+    width: 500px;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav li a{
+    text-decoration: none;
+    color: white;
+    padding: 12px;
+    display: block;
+}
+
+.nav li a:hover{
+    background-color: rgba(11, 2, 20, 0.822);
+}
+
+@media screen and (max-width: 540px){
+    .nav{
+        flex-direction: column;
+        text-align: center;
+        font-size: 21px;
+    }
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-dark-bg);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 100vh;
+    color: var(--color-text-white);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased; /* Smoother fonts */
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.audio-main-wrapper {
+    width: 100%;
+    max-width: 1200px; /* Wider max-width for better two-column layout */
+    padding: 25px;
+}
+
+/* --- 2. Layouts --- */
+.audio-layout {
+    display: flex;
+    gap: 30px; /* Increased gap */
+    width: 100%;
+    background-color: var(--color-surface-dark);
+    border-radius: 15px; /* Softer rounded corners */
+    box-shadow: 0 15px 30px var(--color-shadow-dark); /* Deeper shadow */
+    overflow: hidden; /* Ensures rounded corners are visible */
+    padding: 25px;
+}
+
+.audio-player-column {
+    flex: 2; 
+    min-width: 450px; /* Min width for the player */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes controls to bottom */
+}
+
+.audio-playlist-column {
+    flex: 1; 
+    background-color: var(--color-card-dark); /* Slightly different background for playlist */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1); /* Inner shadow for depth */
+}
+
+.audio-player-container h2,
+.audio-playlist-column h2 {
+    color: var(--color-gold);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Softer border */
+    padding-bottom: 15px; /* More space below title */
+    margin-bottom: 20px; /* More space below border */
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.05em; /* A bit of letter spacing */
+}
+
+.playlist-line {
+    display: flex; flex-direction: column;
+    gap: 10px; /* Consistent spacing */
+    overflow-y: auto; 
+    max-height: 400px; /* Fixed height for scrollable playlist */
+    padding-right: 10px; /* Space for scrollbar */
+}
+
+/* --- 3. Audio Control Bar & Elements --- */
+.audio-control-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    margin-top: 20px; /* Space above controls */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+}
+
+.audio-button {
+    background: none;
+    border: none;
+    color: var(--color-text-light-grey);
+    cursor: pointer;
+    font-size: 1.8rem; /* Larger icons */
+    padding: 8px;
+    border-radius: 50%; /* Circular buttons */
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
+    display: flex; /* For perfect icon centering */
+    justify-content: center;
+    align-items: center;
+    width: 48px; height: 48px; /* Fixed size for circular buttons */
+}
+
+#audioPlayPauseButton {
+    color: var(--color-gold); /* Prominent play button */
+    font-size: 2.2rem;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--color-shadow-gold); /* Glow for play button */
+}
+
+.audio-button:hover {
+    color: var(--color-gold-light);
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px); /* Subtle lift effect */
+}
+
+#audioPlayPauseButton:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    box-shadow: 0 0 20px var(--color-shadow-gold);
+}
+
+.track-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-text-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Truncate long titles */
+    flex-grow: 1; /* Allows it to take available space */
+    margin-right: 15px;
+}
+
+/* Progress and Time Group */
+.audio-progress-group {
+    display: flex;
+    align-items: center;
+    flex-grow: 1; 
+    gap: 10px;
+    margin-left: 20px; /* Space from track title */
+}
+
+.audio-progress-container {
+    height: 8px; /* Thicker progress bar */
+    background-color: rgba(255, 255, 255, 0.1); /* Lighter background */
+    border-radius: 4px;
+    flex-grow: 1;
+    cursor: pointer; 
+    position: relative;
+    overflow: hidden; /* Ensures bar stays within bounds */
+}
+
+.audio-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-light) 100%); /* Gradient fill */
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+#audioCurrentTime, #audioDuration {
+    font-size: 0.9rem;
+    color: var(--color-text-light-grey);
+    width: 45px; /* Fixed width to prevent jumping */
+    text-align: center;
+    flex-shrink: 0;
+}
+#audioCurrentTime { text-align: right; } /* Align current time right */
+#audioDuration { text-align: left; } /* Align duration left */
+
+
+/* --- 4. Volume Slider (Refined) --- */
+.audio-volume-slider {
+    -webkit-appearance: none; appearance: none; 
+    width: 120px; 
+    height: 6px; /* Thicker slider track */
+    background: rgba(255, 255, 255, 0.15); /* Softer track color */
+    border-radius: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-left: 10px; /* Space from mute button */
+}
+
+.audio-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 16px; height: 16px; /* Larger thumb */
+    border-radius: 50%;
+    background: var(--color-gold);
+    cursor: grab;
+    box-shadow: 0 0 8px var(--color-shadow-gold); /* More prominent shadow */
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.audio-volume-slider::-webkit-slider-thumb:hover {
+    background: var(--color-gold-light);
+    box-shadow: 0 0 10px var(--color-gold-light);
+}
+
+/* --- 5. Track Item Styling --- */
+.track-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-card-dark);
+    border-radius: 8px; /* Slightly more rounded */
+    cursor: pointer;
+    padding: 12px 15px; /* More padding */
+    transition: background-color 0.2s ease, transform 0.1s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid transparent; /* Softer border */
+}
+
+.track-item:hover {
+    background-color: #3b3b3b; /* Lighter hover background */
+    transform: translateY(-2px); /* Subtle lift */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Soft shadow on hover */
+}
+
+.track-item.active {
+    border-color: var(--color-gold);
+    background-color: #3b3b3b;
+    box-shadow: 0 0 12px var(--color-shadow-gold); /* Gold glow for active */
+    transform: translateY(-1px); /* Less lift when active */
+}
+
+.track-item-title {
+    color: var(--color-text-white);
+    font-size: 1.05rem; /* Slightly larger title */
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin-right: 10px;
+}
+
+.track-item-duration {
+    color: var(--color-text-light-grey);
+    font-size: 0.8rem;
+    flex-shrink: 0; /* Prevents duration from wrapping */
+}
+
+.playlist-line{
+    color: #e0e0e0;
+}
+
+.liab{
+    color: rgba(255, 215, 0, 0.4);
+}
+
+#nextbtn{
+    border-radius: 50%;
+    height: 50%;
+    width: 50%;
+    background-color: rgba(255, 215, 0, 0.4);
+}
+
+/* Responsiveness --- */
+@media (max-width: 992px) {
+    .audio-layout {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .audio-player-column {
+        min-width: initial;
+    }
+    .audio-playlist-column {
+        max-height: 40vh; /* Adjust height for vertical scroll */
+    }
+    .audio-control-bar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px 0;
+    }
+    #audioPlayPauseButton {
+        order: -1; /* Move play button to start of row when wrapped */
+        margin-bottom: 10px;
+    }
+    .track-title {
+        flex-basis: 100%; /* Title takes full width */
+        text-align: center;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    .audio-progress-group {
+        order: 2; /* Progress bar below title */
+        width: 100%;
+        margin-left: 0;
+    }
+    .audio-volume-slider {
+        width: 80px;
+        margin: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .audio-player-container h2,
+    .audio-playlist-column h2 {
+        font-size: 1.3rem;
+    }
+    .audio-button {
+        font-size: 1.5rem;
+        width: 40px; height: 40px;
+    }
+    #audioPlayPauseButton {
+        font-size: 1.8rem;
+        width: 50px; height: 50px;
+    }
+    .track-title {
+        font-size: 1rem;
+    }
+    #audioCurrentTime, #audioDuration {
+        font-size: 0.8rem;
+        width: 40px;
+    }
+}

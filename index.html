@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Assignment</title>
+    <link rel="stylesheet" href="vid assg.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <ul class="nav">
+        <li><a href="/Assignments/vid assg.html">VideoPLayer</a></li>
+        <li><a href="/Assignments/audio assg.html">Audioplayer</a></li>
+        <li><a href="/Assignments/Music submission form.html">Submit a Song</a></li>
+    </ul>
+
+   
+    <div class="main-layout"> 
+        <div class="video-player-column">
+            <div class="video-container">
+                <video id="myVideo" src="/Web dseign/" ></video>
+                
+
+                <div class="play-overlay" id="playOverlay">
+                    <button class="center-play-button">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+
+                <div class="controls-wrapper">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <button id="playPauseButton" style="display: none;">
+                        <span class="icon play-icon"><i class="fas fa-play"></i></span>
+                        <span class="icon pause-icon" style="display: none;"><i class="fas fa-pause"></i></span>
+                    </button>
+
+                    <button id="muteButton">
+                        <span class="icon mute-icon"><i class="fas fa-volume-up"></i></span>
+                        <span class="icon unmute-icon" style="display: none;"><i class="fas fa-volume-mute"></i></span>
+                    </button>
+
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1">
+                    <span id="volumeLevel">100%</span>
+                    
+                    </div>
+            </div>
+        </div>
+
+        <div class="playlist-column">
+            <h2>Video Selection</h2>
+            <div class="playlist-line" id="playlist">
+                </div>
+        </div>
+            
+    </div>
+
+
+    <script src="/Assignments/vid ass.js"></script>
+</body>
+</html>
